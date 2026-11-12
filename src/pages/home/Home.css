@@ -1,0 +1,78 @@
+.event-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.event-carousel__track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0.5rem 0;
+  scrollbar-width: none;
+}
+
+.event-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.event-card {
+  flex: 0 0 280px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.event-card__image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.event-card__body {
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.event-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+.event-card__date,
+.event-card__location {
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+.carousel-arrow {
+  flex: 0 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-status {
+  color: #666666;
+  padding: 1rem 0;
+}
+
+.carousel-status--error {
+  color: #c0392b;
+}

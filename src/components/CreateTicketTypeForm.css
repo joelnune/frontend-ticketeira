@@ -1,0 +1,103 @@
+.ticket-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.ticket-form input {
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: #222222;
+  color-scheme: light;
+}
+
+.ticket-form input:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.session-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.session-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  background-color: #fafafa;
+}
+
+.session-chip:hover {
+  border-color: #b0b0b0;
+}
+
+.session-chip.selected {
+  border-color: #000000;
+  background-color: #000000;
+}
+
+.session-chip input {
+  display: none;
+}
+
+.session-chip-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid #c0c0c0;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.session-chip.selected .session-chip-check {
+  border-color: #ffffff;
+  background-color: #000000;
+}
+
+.session-chip-label {
+  font-size: 0.9rem;
+  color: #333333;
+  transition: color 0.15s ease;
+}
+
+.session-chip.selected .session-chip-label {
+  color: #ffffff;
+}
+
+.session-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #333333;
+  cursor: pointer;
+}
+
+.cancel-button {
+  background-color: #ffffff;
+  color: #555555;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 0.5rem;
+}

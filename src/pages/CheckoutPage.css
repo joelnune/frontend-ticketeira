@@ -1,0 +1,129 @@
+.checkout-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.checkout-page__title {
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.checkout-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.checkout-page__right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.content-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.event-section__title {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.payment-method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payment-method-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.payment-method-option:has(input:checked) {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.payment-method-option input {
+  cursor: pointer;
+}
+
+.checkout-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.checkout-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.checkout-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checkout-item__name {
+  font-weight: 500;
+  Color: #111;
+}
+
+.checkout-item__quantity {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.checkout-item__subtotal {
+  font-weight: 600;
+  color: #111;
+}
+
+.checkout-summary__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.page-status {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.page-status--error {
+  color: #c0392b;
+}
+
+@media (max-width: 768px) {
+  .checkout-page__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,63 @@
+/* components/EventCard.css */
+.event-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+  background-color: #fff;
+}
+
+.event-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.event-card.past {
+  opacity: 0.7;
+}
+
+.event-card-image {
+  width: 100%;
+  height: 140px;
+  background-color: #f1f5f9;
+}
+
+.event-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.event-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+
+.event-card-content {
+  padding: 0.85rem 1rem;
+}
+
+.event-card-title {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.event-card-date {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.event-card-location {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}

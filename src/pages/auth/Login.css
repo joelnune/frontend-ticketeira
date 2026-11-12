@@ -1,0 +1,126 @@
+/* pages/auth/Login.css */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.login-card__header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-card__title {
+  color: #000000;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.login-card__subtitle {
+  color: #6b6b6b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.login-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.login-form__label {
+  color: #000000;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.login-form__input {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #d0d0d0;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+  transition: border-color 0.15s ease;
+}
+
+.login-form__input:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.login-form__error {
+  color: #d32f2f;
+  font-size: 0.82rem;
+}
+
+.login-form__server-error {
+  background-color: #fdecea;
+  color: #b3261e;
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.88rem;
+  margin: 0;
+  text-align: center;
+}
+
+.login-form__submit {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.3rem;
+  transition: opacity 0.15s ease;
+}
+
+.login-form__submit:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.login-form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-card__footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.8rem;
+  font-size: 0.9rem;
+  color: #6b6b6b;
+}
+
+.login-card__register-link {
+  color: #000000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-card__register-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,60 @@
+/* components/UserMenu.css */
+.user-menu {
+  position: relative;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 0.4rem;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.user-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  background-color: #fff;
+  color: #1e293b;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.user-menu-dropdown button {
+  background: transparent !IMPORTANT;
+  border: none !IMPORTANT;
+  padding: 0.6rem 1rem !IMPORTANT;
+  text-align: left !IMPORTANT;
+  cursor: pointer !IMPORTANT;
+  font-size: 0.9rem !IMPORTANT;
+  color: #1e293b !IMPORTANT;
+}
+
+.user-menu-dropdown button:hover {
+  background-color: #57a1eb !IMPORTANT;
+}
+
+.user-menu-login {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.user-menu-login:hover {
+  background-color: #fff;
+  color: #2563eb;
+}
