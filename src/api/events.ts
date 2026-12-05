@@ -70,7 +70,7 @@ export async function updateEventInfo(
 
 // api/events.ts
 export async function publishEvent(eventId: number): Promise<void> {
-  await api.post(`/events/publish/${eventId}`);
+  await api.get(`/events/publish/${eventId}`);
 }
 
 export interface EventListItem {
@@ -150,4 +150,34 @@ export async function searchEvents(params: SearchEventsParams): Promise<Event[]>
   });
 
   return response.data;
+}
+
+export async function createEventSession(
+  eventId: number,
+  data: { starts_at: string; ends_at: string }
+): Promise<EventSession> {
+  const response = await api.post<EventSession>(
+    `/events/${eventId}/sessions`,
+    data
+  );
+  return response.data;
+}
+
+export async function updateEventSession(
+  eventId: number,
+  sessionId: number,
+  data: { starts_at: string; ends_at: string }
+): Promise<EventSession> {
+  const response = await api.patch<EventSession>(
+    `/events/${eventId}/sessions/${sessionId}`,
+    data
+  );
+  return response.data;
+}
+
+export async function deleteEventSession(
+  eventId: number,
+  sessionId: number
+): Promise<void> {
+  await api.delete(`/events/${eventId}/sessions/${sessionId}`);
 }

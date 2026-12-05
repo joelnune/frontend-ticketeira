@@ -30,23 +30,23 @@ export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  async function onSubmit(data: LoginFormData) {
-    setServerError(null);
-    setLoading(true);
+async function onSubmit(data: LoginFormData) {
+  setServerError(null);
+  setLoading(true);
 
-    try {
-      await login(data.email, data.password);
-      navigate("/");
-    } catch (error) {
-      if (isAxiosError(error) && error.response?.status === 401) {
-        setServerError(error.response.data.detail);
-      } else {
-        setServerError("Erro ao tentar fazer login. Tente novamente.");
-      }
-    } finally {
-      setLoading(false);
+  try {
+    await login(data.email, data.password);
+    navigate("/");
+  } catch (error) {
+    if (isAxiosError(error) && error.response?.data?.detail) {
+      setServerError(error.response.data.detail);
+    } else {
+      setServerError("Erro ao tentar fazer login. Tente novamente.");
     }
+  } finally {
+    setLoading(false);
   }
+}
 
   return (
     <div className="login-page">

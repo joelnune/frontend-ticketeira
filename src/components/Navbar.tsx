@@ -37,7 +37,7 @@ export default function Navbar() {
         </button>
 
         <div className="navbar-logo" onClick={() => navigate("/")}>
-          Palm Pass
+          PalmEasy
         </div>
 
         <div className="navbar-search">

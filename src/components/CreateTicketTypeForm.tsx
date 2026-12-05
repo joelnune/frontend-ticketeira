@@ -49,6 +49,8 @@ export default function CreateTicketTypeForm({
     setValue("session_ids", next, { shouldValidate: true });
   }
 
+console.log(sessions.map(s => s.id))
+
   return (
     <form className="ticket-form" onSubmit={handleSubmit(onSubmit)}>
       <div className="field-box full-width">
@@ -84,6 +86,7 @@ export default function CreateTicketTypeForm({
           <div className="session-checkboxes">
             {sessions.map((session) => {
               const isSelected = selectedSessions?.includes(session.id) ?? false;
+              console.log(sessions.map(s => s.id))
               return (
                 <label
                   key={session.id}

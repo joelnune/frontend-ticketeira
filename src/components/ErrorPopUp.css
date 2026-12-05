@@ -1,0 +1,37 @@
+.error-popup {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fff5f5;
+  border: 2px solid #e02424;
+  border-left: 6px solid #e02424;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  max-width: 480px;
+}
+
+.error-popup__message {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #991b1b;
+}
+
+.error-popup__close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #991b1b;
+  cursor: pointer;
+  padding: 0;
+}
+
+.error-popup__close:hover {
+  color: #7f1d1d;
+}

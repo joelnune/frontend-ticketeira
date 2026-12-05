@@ -127,3 +127,12 @@
     grid-column: 1 / -1;
   }
 }
+
+.login-container{
+  display:flex;
+  flex-direction: row;
+  gap:10px;
+  color:#000000;
+  font-size: 16px;
+}
+

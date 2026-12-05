@@ -1,0 +1,33 @@
+.session-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.session-form input {
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: #222222;
+  color-scheme: light;
+}
+
+.session-form input:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.field-box input{
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: #ffffff;
+    color: #222222;
+    color-scheme: light;
+}

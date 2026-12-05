@@ -7,34 +7,57 @@ import axios from "axios";
 import { registerUser } from "../../api/auth";
 import type { RegisterRequest } from "../../types/auth";
 import "./Register.css";
+import { Link } from "react-router-dom";
 
-const schema = z.object({
-  full_name: z.string().min(1, "Nome obrigatório"),
-  email: z.string().email("E-mail inválido"),
-  password: z.string().min(6, "Mínimo de 6 caracteres"),
-  gender: z.enum(["masc", "fem", "outro"], {
-    errorMap: () => ({ message: "Selecione uma opção" }),
-  }),
-  phone_number: z.coerce.number().int(),
-  birth_date: z.string().min(1, "Data obrigatória"),
-  user_type: z.enum(["customer", "productor"]),
-  num_cpf_cnpj: z.string().min(11, "CPF/CNPJ inválido"),
-});
+const schema = z
+  .object({
+    full_name: z.string().min(1, "Nome obrigatório"),
+    email: z.string().email("E-mail inválido"),
+    password: z.string().min(6, "Mínimo de 6 caracteres"),
+    gender: z.enum(["masc", "fem", "outro"], {
+      errorMap: () => ({ message: "Selecione uma opção" }),
+    }),
+    phone_number: z.coerce.number().int(),
+    birth_date: z.string().min(1, "Data obrigatória"),
+    user_type: z.enum(["customer", "productor"]),
+    num_cpf_cnpj: z.string().min(1, "CPF/CNPJ obrigatório"),
+  })
+  .superRefine((data, ctx) => {
+    const digits = data.num_cpf_cnpj.replace(/\D/g, "");
+
+    if (data.user_type === "customer" && digits.length !== 11) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "CPF deve ter 11 dígitos",
+        path: ["num_cpf_cnpj"],
+      });
+    }
+
+    if (data.user_type === "productor" && digits.length !== 14) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "CNPJ deve ter 14 dígitos",
+        path: ["num_cpf_cnpj"],
+      });
+    }
+  });
 
 type FormData = z.infer<typeof schema>;
 
 export default function Register() {
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+const [successMessage, setSuccessMessage] = useState<string | null>(null);
+const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
-    defaultValues: { user_type: "customer" },
-  });
+const {
+  register,
+  handleSubmit,
+  reset,
+  setError,
+  formState: { errors, isSubmitting },
+} = useForm<FormData>({
+  resolver: zodResolver(schema),
+  defaultValues: { user_type: "customer" },
+});
 
   async function onSubmit(data: FormData) {
     setErrorMessage(null);
@@ -46,13 +69,23 @@ export default function Register() {
         `Cadastro realizado com sucesso! Enviamos um e-mail de confirmação para ${response.email}, verifique sua caixa de entrada para ativar sua conta.`
       );
     } catch (error) {
-      if (axios.isAxiosError(error) && error.response?.status === 409) {
-        setErrorMessage(error.response.data.detail);
-      } else {
-        setErrorMessage("Não foi possível concluir o cadastro. Tente novamente.");
-      }
+      handleSubmitError(error);
     }
   }
+
+  function handleSubmitError(error: any) {
+  const detail: string = error?.response?.data?.detail ?? "";
+
+  if (detail.includes("e-mail")) {
+    setErrorMessage("Este e-mail já está em uso");
+  } else if (detail.includes("telefone")) {
+    setErrorMessage("Este telefone já está em uso");
+  } else if (detail.includes("CPF/CNPJ")) {
+    setErrorMessage("Este CPF/CNPJ já está em uso");
+  } else {
+    setErrorMessage("Ocorreu um erro ao cadastrar. Tente novamente.");
+  }
+}
 
   return (
     <div className="register-container">
@@ -119,6 +152,13 @@ export default function Register() {
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Enviando..." : "Cadastrar"}
         </button>
+
+        <div className="login-container">
+          <span>Já possuí uma conta?</span>
+            <Link to="/login" className="login-link">
+              Logar
+            </Link>
+        </div>
 
         {successMessage && <p className="success">{successMessage}</p>}
         {errorMessage && <p className="error">{errorMessage}</p>}

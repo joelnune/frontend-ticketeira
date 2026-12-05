@@ -240,6 +240,7 @@ export default function CreateEvent() {
       );
       setIsSubmitting(false);
       setStatusMessage(null);
+      navigate('/')
     }
   }
 

@@ -149,7 +149,7 @@ export function EventPage() {
                 const isAdding = addingTicketId === ticket.id;
 
                 return (
-                  <div key={ticket.id} className="ticket-card">
+                  <div key={ticket.id} className="ticket-card-tab">
                     <div className="ticket-card__main">
                       <h3>{ticket.name}</h3>
                       <p>{ticket.description}</p>

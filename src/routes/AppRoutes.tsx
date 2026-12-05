@@ -14,6 +14,7 @@ import EventManagement from "../pages/events/EventManagement";
 import { EventPage } from "../pages/EventPage";
 import SearchResultsPage from "../pages/SearchResultsPage";
 import CheckoutPage from "../pages/CheckoutPage";
+import TicketsPage from "../pages/TicketsPage";
 
 export function AppRoutes() {
   return (
@@ -33,6 +34,8 @@ export function AppRoutes() {
             <Route path="/events/:eventId" element={<EventPage />} />
             <Route path="/search" element={<SearchResultsPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/tickets" element={<TicketsPage />} />
+            <Route path="*" element={<p>Page not found</p>} />
           </Route>
         </Routes>
       </AuthProvider>
